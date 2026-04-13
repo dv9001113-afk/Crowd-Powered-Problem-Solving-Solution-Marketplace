@@ -1,0 +1,328 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --shimmer-size: 400%;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-gradient-to-br from-white via-blue-50 to-pink-50 dark:from-dark-900 dark:via-dark-800 dark:to-dark-900 text-slate-900 dark:text-white antialiased;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-white dark:bg-dark-800/50 rounded;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-brand-300 hover:bg-brand-400 dark:bg-spider-700 dark:hover:bg-spider-600 transition-colors;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply relative bg-white/90 dark:bg-dark-200/80 backdrop-blur-xl border border-brand-200/50 dark:border-dark-600/50 rounded-3xl p-8 shadow-xl shadow-brand-100/50 dark:shadow-slate-950/50 text-slate-900 dark:text-white;
+  }
+
+  .glass-card-hover {
+    @apply glass-card hover:shadow-2xl hover:shadow-brand-500/20 hover:border-brand-400/50 hover:-translate-y-1 transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-semibold text-sm bg-gradient-to-r from-brand-500 to-brand-600 dark:from-spider-600 dark:to-spider-700 hover:from-brand-600 hover:to-brand-700 dark:hover:from-spider-700 dark:hover:to-spider-800 text-white shadow-lg hover:shadow-xl active:scale-[0.97] transition-all duration-200 disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-semibold text-sm bg-white dark:bg-dark-300 border border-brand-200 dark:border-dark-600 text-slate-700 dark:text-white hover:bg-brand-50 dark:hover:bg-dark-400 active:scale-[0.97] transition-all duration-200;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-5 py-2 rounded-xl font-medium text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-all duration-200;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-semibold text-sm bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white shadow-lg hover:shadow-xl active:scale-[0.97] transition-all duration-200;
+  }
+
+  .input-field {
+    @apply block w-full px-4 py-3 rounded-xl bg-white dark:bg-dark-300 border border-brand-200 dark:border-dark-600 text-slate-900 dark:text-white placeholder-brand-400 dark:placeholder-dark-700 focus:ring-2 focus:ring-brand-500/30 dark:focus:ring-spider-500/30 focus:border-brand-500 dark:focus:border-spider-500 shadow-sm hover:shadow-md transition-all duration-200;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 dark:bg-spider-900/40 text-brand-700 dark:text-spider-300 border border-brand-200/50 dark:border-spider-600/50 animate-pulse;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold bg-gradient-to-r from-brand-600 via-brand-500 to-accent-500 dark:from-spider-500 dark:via-blue-400 dark:to-blue-500 bg-clip-text text-transparent mb-8 tracking-tight;
+  }
+}
+
+@layer utilities {
+  .gradient-bg {
+    @apply bg-gradient-to-br from-brand-600 via-brand-500 to-accent-400 dark:from-spider-600 dark:via-blue-600 dark:to-dark-900 text-slate-900 dark:text-white;
+  }
+
+  .parallax-layer {
+    will-change: transform, opacity;
+    animation-duration: 12s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-delay: var(--delay, 0s);
+  }
+
+  .slow {
+    animation-duration: 20s !important;
+  }
+
+  .fast {
+    animation-duration: 9s !important;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out both;
+  }
+
+  .animate-slide-down {
+    animation: slideDown 0.7s ease-out both;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.6s ease-out both;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-slow {
+    animation: float 10s ease-in-out infinite;
+  }
+
+  .animate-bounce-gentle {
+    animation: bounceGentle 1.5s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 2.4s ease-in-out infinite;
+  }
+
+  .animate-sparkle {
+    animation: sparkle 1.4s ease-in-out infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spinSlow 4.5s linear infinite;
+  }
+
+  .animate-stagger-up {
+    animation: staggerUp 0.7s ease-out both;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+
+  .animate-progress-fill {
+    animation: progressFill 1.2s ease-in-out forwards;
+  }
+
+  .slide-down {
+    animation: slideDown 0.4s ease-out both;
+  }
+
+  .animation-delay-100 {
+    animation-delay: 0.1s;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 0.2s;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 0.4s;
+  }
+
+  .animation-delay-600 {
+    animation-delay: 0.6s;
+  }
+
+  .animation-delay-800 {
+    animation-delay: 0.8s;
+  }
+
+  .hero-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .hero-particle {
+    @apply absolute rounded-full opacity-70 bg-white/30 dark:bg-white/20;
+    filter: blur(0.5px);
+    animation: particleDrift 10s ease-in-out infinite;
+  }
+
+  .hero-particle-star {
+    @apply bg-gradient-to-r from-amber-300 to-rose-300 opacity-90;
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.2);
+  }
+
+  .animate-entrance {
+    animation: entrance 0.75s ease-out both;
+  }
+
+  .leaderboard-row {
+    opacity: 0;
+  }
+
+  .leaderboard-top-card {
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: calc(200% + 100px) 0;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes bounceGentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.32);
+  }
+  50% {
+    box-shadow: 0 0 0 18px rgba(99, 102, 241, 0);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes entrance {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes particleDrift {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate(12px, -14px) scale(1.1);
+    opacity: 0.95;
+  }
+}
+
+@keyframes staggerUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes progressFill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.skeleton {
+  @apply bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 dark:from-slate-800 dark:via-slate-700 dark:to-slate-800 rounded animate-shimmer relative overflow-hidden;
+  background-size: var(--shimmer-size) 100%;
+}
+
